@@ -87,7 +87,7 @@ New scripts in `package.json`:
 
 ## CircleCI target
 
-Existing config uses `cimg/node:lts-browsers` which already ships browsers, so the bulk of Playwright setup is paid. Add a second job:
+Existing config uses `cimg/node:26-browsers` which already ships browsers, so the bulk of Playwright setup is paid. Add a second job:
 
 ```yaml
 version: 2.1
@@ -97,7 +97,7 @@ jobs:
 
   e2e:
     docker:
-      - image: cimg/node:lts-browsers
+      - image: cimg/node:26-browsers
     working_directory: ~/repo
     steps:
       - checkout
