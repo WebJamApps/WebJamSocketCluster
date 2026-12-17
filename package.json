@@ -72,7 +72,6 @@
     "sc-errors": "^3.0.0",
     "scc-broker-client": "^11.0.0",
     "serve-static": "^2.2.1",
-    "snyk": "^1.1308.3",
     "socketcluster-client": "^21.0.0",
     "socketcluster-server": "^21.1.0",
     "supports-color": "^11.0.0",
