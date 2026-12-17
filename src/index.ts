@@ -44,8 +44,8 @@ const expressApp = express();
 /* istanbul ignore next */
 if (process.env.NODE_ENV === 'production' && process.env.BUILD_BRANCH === 'main') expressApp.use(enforce.HTTPS({ trustProtoHeader: true }));
 expressApp.use(express.static(path.normalize(path.join(import.meta.dirname, '../../JaMmusic/dist'))));
+appUtils.setup(expressApp, httpServer); // before setRoot, whose catch-all page would answer /health-check
 routeUtils.setRoot(expressApp);
-appUtils.setup(expressApp, httpServer);
 httpServer.listen(SOCKETCLUSTER_PORT);
 (async () => { await agServerUtils.routing(agServer); })();
 (async () => { await agServerUtils.handleErrAndWarn(SOCKETCLUSTER_LOG_LEVEL, SOCKETCLUSTER_PORT, agServer); })();
