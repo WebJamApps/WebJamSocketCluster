@@ -6,7 +6,7 @@
   "type": "module",
   "main": "build/src/index.js",
   "engines": {
-    "node": "26.x"
+    "node": "26.15.0"
   },
   "contributors": [
     {
