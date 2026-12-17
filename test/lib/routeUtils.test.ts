@@ -92,6 +92,22 @@ describe('routeUtils', () => {
       expect(song.title).toBe('Truth (edited)');
     });
 
+    it('accepts a song with only its required fields, and leaves out optional ones saved as null', async () => {
+      const { title, artist, category } = PUBLIC_SONG;
+      companySends([
+        { title, artist, category },
+        { ...PUBLIC_SONG, composer: null, album: null, year: null, url: null, image: null, orderBy: null },
+        { ...PUBLIC_SONG, composer: '', image: '', orderBy: 0 },
+      ]);
+      const res = await fetch(`${site.url}/song`);
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual([
+        { title, artist, category },
+        { _id: PUBLIC_SONG._id, title, artist, category },
+        { ...PUBLIC_SONG, composer: '', image: '', orderBy: 0 },
+      ]);
+    });
+
     it('passes an empty list through as an empty list', async () => {
       companySends([]);
       const res = await fetch(`${site.url}/song`);
@@ -132,6 +148,28 @@ describe('routeUtils', () => {
 
     it('reports a reply that is not a list', async () => {
       companySends({ songs: [PUBLIC_SONG] });
+      await expectFailure();
+    });
+
+    it.each([
+      ['an error message in place of a song', { message: 'unavailable' }],
+      ['writer shares nested in composer', { ...PUBLIC_SONG, composer: { writers: [{ share: 25 }] } }],
+      ['a list in place of a number', { ...PUBLIC_SONG, orderBy: [{ share: 25 }] }],
+      ['a year sent as text', { ...PUBLIC_SONG, year: '2026' }],
+      ['a title that is not text', { ...PUBLIC_SONG, title: 7 }],
+      ['no title', { ...PUBLIC_SONG, title: undefined }],
+      ['an empty artist', { ...PUBLIC_SONG, artist: '' }],
+      ['a null category', { ...PUBLIC_SONG, category: null }],
+      ['null in place of a song', null],
+      ['text in place of a song', 'Truth'],
+      ['a list in place of a song', [PUBLIC_SONG]],
+    ])('reports a list holding %s, even beside a good song', async (_case, entry) => {
+      companySends([PUBLIC_SONG, entry]);
+      await expectFailure();
+    });
+
+    it.each(Object.keys(PUBLIC_SONG))('reports a list holding private data nested inside %s', async (field) => {
+      companySends([{ ...PUBLIC_SONG, [field]: { share: 25 } }]);
       await expectFailure();
     });
 
