@@ -76,7 +76,7 @@ describe('GigController', () => {
 
     beforeEach(() => {
       controller.model.findSort = vi.fn((query: QueryFilter) => {
-        const matched = allSampleGigs.filter((g) => matchQuery(query as Record<string, unknown>, g));
+        const matched = allSampleGigs.filter((g) => matchQuery(query, g));
         return Promise.resolve(matched as unknown as IGig[]);
       });
     });
