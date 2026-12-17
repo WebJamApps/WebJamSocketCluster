@@ -234,9 +234,9 @@ const run = async () => {
   }
 
   // Any completed HTTP response (regardless of status code) is evidence the
-  // HTTP server is still alive and serving — this app registers a catch-all
-  // route ahead of /health-check, so status code isn't a meaningful signal
-  // here; only "did the server answer at all" is.
+  // HTTP server is still alive and serving — the site page at / isn't built
+  // here, so its status code isn't a meaningful signal; only "did the server
+  // answer at all" is.
   try {
     const res = await fetch(`http://${reachableHost}:${port}/`);
     stdout += `\n[smoke] GET / after round-trip -> HTTP ${res.status}\n`;
